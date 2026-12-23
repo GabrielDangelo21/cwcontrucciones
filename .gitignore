@@ -1,0 +1,5 @@
+# Material del cliente y herramientas locales: el repositorio es publico
+_material/
+*.jpeg
+.claude/
+.taste-skill/

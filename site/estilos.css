@@ -144,3 +144,6 @@ h3{font-size:1.75rem;line-height:1.05}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (min-width:360px){.boton{white-space:nowrap}}
 @media (max-width:639px){main .boton{width:100%}}
+.portada-texto .nota{color:var(--blanco);font-size:1.125rem;font-weight:600}
+.servicios h2{margin-bottom:20px}
+.intro{max-width:54ch;margin-bottom:clamp(28px,4vw,48px)}

@@ -34,13 +34,8 @@ h3{font-size:1.75rem;line-height:1.05}
 .portada{display:grid;gap:20px;padding-bottom:40px}
 .portada-texto{display:grid;gap:14px;align-content:center;justify-items:start}
 .portada-texto p{color:var(--plata);max-width:34ch}
-.muro{position:relative;display:grid;grid-template-columns:3fr 2fr;gap:var(--junta);height:min(34svh,270px);order:-1}
-.placa{overflow:hidden}
-.placa:first-of-type img{object-position:62% 100%}
-.placa:last-of-type img{object-position:36% 40%}
-/* Cunas de nivelacion: el detalle de la marca, tomado de las obras */
-.cuna{position:absolute;left:60%;width:22px;height:12px;margin-left:-13px;background:var(--oro);clip-path:polygon(0 0,100% 32%,100% 68%,0 100%)}
-.cuna:nth-of-type(1){top:18%}.cuna:nth-of-type(2){top:50%}.cuna:nth-of-type(3){top:82%}
+.muro{order:-1}
+.placa{aspect-ratio:3/2}
 
 /* Trabajos */
 .trabajos{padding-block:clamp(56px,8vw,112px)}
@@ -113,11 +108,11 @@ h3{font-size:1.75rem;line-height:1.05}
 }
 @media (min-width:900px){
   .cabecera img{height:92px}
-  .portada{grid-template-columns:5fr 6fr;gap:clamp(32px,5vw,80px);padding-bottom:64px}
+  .portada{grid-template-columns:4fr 7fr;gap:clamp(32px,4vw,64px);padding-block:24px 56px;min-height:min(calc(100svh - 116px),860px)}
   .portada-texto{gap:24px}
   .portada-texto p{font-size:1.25rem}
-  .muro{order:0;height:min(calc(100svh - 190px),640px);min-height:440px}
-  .cuna{width:34px;height:18px;margin-left:-20px}
+  .muro{order:0;align-self:center}
+  .portada h1{font-size:clamp(3.25rem,6vw,5.5rem)}
   .obras{grid-template-columns:repeat(12,1fr);row-gap:48px}
   .obras li:nth-child(1){grid-column:span 8}
   .obras li:nth-child(2){grid-column:span 4}
@@ -132,15 +127,9 @@ h3{font-size:1.75rem;line-height:1.05}
   .barra{display:none}
   .visor{height:auto;max-height:94dvh}
 }
-/* Unica animacion de entrada: las placas se nivelan y las cunas las fijan */
-@media (prefers-reduced-motion:no-preference){
-  .placa{animation:nivelar .7s cubic-bezier(.2,.8,.2,1) both}
-  .placa:first-of-type{--d:-14px}.placa:last-of-type{--d:16px}
-  .cuna{animation:fijar .3s cubic-bezier(.2,.8,.2,1) .65s both}
-  .cuna:nth-of-type(2){animation-delay:.75s}.cuna:nth-of-type(3){animation-delay:.85s}
-}
-@keyframes nivelar{from{transform:translateY(var(--d))}}
-@keyframes fijar{from{transform:translateX(-26px);opacity:0}}
+/* Unica animacion de entrada: la imagen se nivela como una placa */
+@media (prefers-reduced-motion:no-preference){.placa{animation:nivelar .7s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes nivelar{from{transform:translateY(-14px) rotate(-.6deg)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (min-width:360px){.boton{white-space:nowrap}}
 @media (max-width:639px){main .boton{width:100%}}

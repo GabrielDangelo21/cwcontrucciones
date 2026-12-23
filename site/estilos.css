@@ -36,7 +36,8 @@ h3{font-size:1.75rem;line-height:1.05}
 .portada-texto p{color:var(--plata);max-width:34ch}
 .muro{position:relative;display:grid;grid-template-columns:3fr 2fr;gap:var(--junta);height:min(34svh,270px);order:-1}
 .placa{overflow:hidden}
-.placa img{object-position:50% 40%}
+.placa:first-of-type img{object-position:62% 100%}
+.placa:last-of-type img{object-position:36% 40%}
 /* Cunas de nivelacion: el detalle de la marca, tomado de las obras */
 .cuna{position:absolute;left:60%;width:22px;height:12px;margin-left:-13px;background:var(--oro);clip-path:polygon(0 0,100% 32%,100% 68%,0 100%)}
 .cuna:nth-of-type(1){top:18%}.cuna:nth-of-type(2){top:50%}.cuna:nth-of-type(3){top:82%}
